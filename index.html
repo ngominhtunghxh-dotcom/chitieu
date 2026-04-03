@@ -4,126 +4,125 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Quản lý chi tiêu tháng</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lora:wght@500;600&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #f7f5f0;
+    --bg: #f4f6f9;
     --surface: #ffffff;
-    --surface2: #f0ede6;
-    --border: rgba(0,0,0,0.09);
-    --border2: rgba(0,0,0,0.15);
-    --text: #1a1814;
-    --text2: #6b6760;
-    --text3: #a8a49e;
-    --accent: #2d6a4f;
-    --accent-light: #e8f4ee;
-    --danger: #c0392b;
-    --danger-light: #fdecea;
-    --warn: #c17f24;
-    --warn-light: #fef3e2;
+    --surface2: #eef0f4;
+    --border: rgba(0,0,0,0.08);
+    --border2: rgba(0,0,0,0.14);
+    --text: #1c1e26;
+    --text2: #5c6070;
+    --text3: #9ea3b0;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --warn: #d97706;
+    --warn-light: #fffbeb;
     --grab: #00b14f;
-    --salary: #2d6a4f;
-    --mono: 'DM Mono', monospace;
-    --serif: 'Lora', serif;
-    --radius: 10px;
+    --salary: #2563eb;
+    --radius: 12px;
     --radius-lg: 16px;
+    --font: 'Nunito', sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--bg); font-family: var(--mono); color: var(--text); min-height: 100vh; }
+  body { background: var(--bg); font-family: var(--font); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.5; }
+  .app { max-width: 680px; margin: 0 auto; padding: 24px 16px 72px; }
 
-  .app { max-width: 680px; margin: 0 auto; padding: 24px 16px 60px; }
-
-  /* Header */
-  .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
-  .app-title { font-family: var(--serif); font-size: 20px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
-  .month-nav { display: flex; align-items: center; gap: 8px; }
-  .month-nav button { background: var(--surface); border: 0.5px solid var(--border2); border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 13px; color: var(--text2); font-family: var(--mono); transition: background .15s; }
+  .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+  .app-title { font-size: 22px; font-weight: 700; color: var(--text); }
+  .month-nav { display: flex; align-items: center; gap: 6px; }
+  .month-nav button { background: var(--surface); border: 1px solid var(--border2); border-radius: 8px; padding: 5px 11px; cursor: pointer; font-size: 14px; color: var(--text2); font-family: var(--font); transition: background .15s; }
   .month-nav button:hover { background: var(--surface2); }
-  .month-label { font-size: 14px; font-weight: 500; color: var(--text); min-width: 110px; text-align: center; }
+  .month-label { font-size: 15px; font-weight: 600; color: var(--text); min-width: 115px; text-align: center; }
 
-  /* Section title */
-  .sec-title { font-size: 10px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; }
+  .sec-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); margin-bottom: 10px; margin-top: 4px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 14px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
 
-  /* Income section */
-  .income-section { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 16px; }
-  .income-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
-  .income-row:last-child { margin-bottom: 0; }
-  .income-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .income-label { font-size: 13px; color: var(--text2); width: 110px; flex-shrink: 0; }
-  .income-row input { flex: 1; font-family: var(--mono); font-size: 13px; padding: 7px 10px; border: 0.5px solid var(--border2); border-radius: 8px; background: var(--bg); color: var(--text); transition: border-color .15s; }
-  .income-row input:focus { outline: none; border-color: var(--accent); }
-  .income-val { font-size: 13px; font-weight: 500; color: var(--text); min-width: 100px; text-align: right; }
-  .btn-add-grab { padding: 7px 12px; background: var(--grab); color: #fff; border: none; border-radius: 8px; font-size: 12px; font-family: var(--mono); cursor: pointer; white-space: nowrap; transition: opacity .15s; }
-  .btn-add-grab:hover { opacity: 0.88; }
-  .income-divider { border: none; border-top: 0.5px solid var(--border); margin: 10px 0; }
-  .income-total-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 10px; }
-  .income-total-label { font-size: 12px; color: var(--text2); }
-  .income-total-val { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--accent); }
-
-  /* Grab history */
-  .grab-list { margin-top: 8px; border-top: 0.5px solid var(--border); padding-top: 8px; }
-  .grab-item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text2); padding: 4px 0; border-bottom: 0.5px solid var(--border); }
+  /* Income */
+  .income-row { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; flex-wrap: wrap; }
+  .income-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .income-label { font-size: 14px; color: var(--text2); width: 110px; flex-shrink: 0; font-weight: 500; }
+  .income-row input { flex: 1; font-family: var(--font); font-size: 14px; padding: 7px 11px; border: 1px solid var(--border2); border-radius: 9px; background: var(--bg); color: var(--text); transition: border-color .15s; min-width: 100px; }
+  .income-row input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  .income-val { font-size: 14px; font-weight: 700; min-width: 100px; text-align: right; }
+  .btn-green { padding: 7px 13px; background: var(--grab); color: #fff; border: none; border-radius: 9px; font-size: 13px; font-family: var(--font); font-weight: 700; cursor: pointer; white-space: nowrap; transition: opacity .15s; }
+  .btn-green:hover { opacity: 0.88; }
+  .income-total-row { display: flex; align-items: center; justify-content: space-between; }
+  .income-total-label { font-size: 14px; color: var(--text2); font-weight: 500; }
+  .income-total-val { font-size: 24px; font-weight: 700; color: var(--accent); }
+  .grab-list { margin-top: 10px; }
+  .grab-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text2); padding: 5px 0; border-bottom: 1px solid var(--border); }
   .grab-item:last-child { border-bottom: none; }
-  .grab-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 12px; padding: 0 2px; }
+  .grab-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 14px; padding: 0 3px; }
   .grab-del:hover { color: var(--danger); }
 
-  /* Overview cards */
-  .overview { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 20px; }
-  .ov-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px; }
-  .ov-label { font-size: 10px; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 5px; }
-  .ov-val { font-size: 17px; font-weight: 500; color: var(--text); }
-  .ov-val.red { color: var(--danger); }
-  .ov-val.green { color: var(--accent); }
-  .ov-val.warn { color: var(--warn); }
-  .ov-sub { font-size: 11px; color: var(--text3); margin-top: 3px; }
+  /* Overview */
+  .overview { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 14px; }
+  .ov-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .ov-label { font-size: 11px; font-weight: 700; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .ov-val { font-size: 16px; font-weight: 700; }
+  .ov-val.red { color: var(--danger); } .ov-val.green { color: #16a34a; } .ov-val.warn { color: var(--warn); }
+  .ov-sub { font-size: 11px; color: var(--text3); margin-top: 3px; font-weight: 500; }
 
-  /* Ratio bar */
-  .ratio-section { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 20px; }
-  .ratio-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
-  .ratio-pct { font-family: var(--serif); font-size: 24px; font-weight: 600; }
-  .ratio-label { font-size: 12px; color: var(--text2); }
-  .ratio-bar-bg { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; }
-  .ratio-bar-fill { height: 100%; border-radius: 3px; transition: width .4s ease; }
-  .ratio-note { font-size: 11px; color: var(--text3); margin-top: 6px; }
+  /* Ratio */
+  .ratio-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .ratio-label { font-size: 14px; color: var(--text2); font-weight: 500; }
+  .ratio-pct { font-size: 26px; font-weight: 700; }
+  .ratio-bar-bg { height: 8px; background: var(--surface2); border-radius: 4px; overflow: hidden; }
+  .ratio-bar-fill { height: 100%; border-radius: 4px; transition: width .4s ease; }
+  .ratio-note { font-size: 13px; color: var(--text3); margin-top: 8px; font-weight: 500; }
 
-  /* Envelopes */
-  .envelope { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; margin-bottom: 10px; transition: border-color .15s; }
-  .envelope:hover { border-color: var(--border2); }
-  .env-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
-  .env-name-wrap { display: flex; align-items: center; gap: 7px; }
-  .env-stripe { width: 3px; height: 32px; border-radius: 2px; flex-shrink: 0; }
-  .env-name { font-size: 14px; font-weight: 500; color: var(--text); }
-  .env-pct-income { font-size: 10px; color: var(--text3); margin-top: 2px; }
-  .env-right { text-align: right; }
-  .env-remain { font-size: 16px; font-weight: 500; }
-  .env-budget-text { font-size: 11px; color: var(--text3); margin-top: 2px; }
-  .env-bar-bg { height: 5px; background: var(--surface2); border-radius: 3px; overflow: hidden; margin-bottom: 10px; }
+  /* Envelope */
+  .envelope { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 15px 18px; margin-bottom: 10px; transition: border-color .15s, box-shadow .15s; }
+  .envelope:hover { border-color: var(--border2); box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+  .env-head { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 9px; gap: 8px; }
+  .env-name-wrap { display: flex; align-items: center; gap: 9px; flex: 1; min-width: 0; }
+  .env-stripe { width: 4px; height: 36px; border-radius: 3px; flex-shrink: 0; }
+  .env-name { font-size: 15px; font-weight: 700; color: var(--text); }
+  .env-meta { font-size: 12px; color: var(--text3); margin-top: 2px; font-weight: 500; }
+  .env-right { text-align: right; flex-shrink: 0; }
+  .env-remain { font-size: 17px; font-weight: 700; }
+  .env-budget-text { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .env-bar-bg { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; margin-bottom: 11px; }
   .env-bar-fill { height: 100%; border-radius: 3px; transition: width .35s ease; }
   .env-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
-  .env-actions input { font-family: var(--mono); font-size: 13px; padding: 6px 9px; border: 0.5px solid var(--border2); border-radius: 8px; background: var(--bg); color: var(--text); flex: 1; min-width: 110px; transition: border-color .15s; }
-  .env-actions input:focus { outline: none; border-color: var(--accent); }
-  .btn-chi { padding: 6px 13px; background: var(--accent); color: #fff; border: none; border-radius: 8px; font-size: 13px; font-family: var(--mono); cursor: pointer; transition: opacity .15s; white-space: nowrap; }
+  .env-actions input { font-family: var(--font); font-size: 14px; padding: 7px 10px; border: 1px solid var(--border2); border-radius: 9px; background: var(--bg); color: var(--text); flex: 1; min-width: 100px; transition: border-color .15s; }
+  .env-actions input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  .btn-chi { padding: 7px 14px; background: var(--accent); color: #fff; border: none; border-radius: 9px; font-size: 14px; font-family: var(--font); font-weight: 700; cursor: pointer; transition: opacity .15s; white-space: nowrap; }
   .btn-chi:hover { opacity: 0.88; }
-  .btn-chi:disabled { background: var(--surface2); color: var(--text3); cursor: not-allowed; opacity: 1; }
-  .btn-hist { background: none; border: none; font-size: 11px; color: var(--text3); cursor: pointer; text-decoration: underline; font-family: var(--mono); padding: 0; }
-  .btn-hist:hover { color: var(--text2); }
-  .btn-reset-env { padding: 6px 10px; background: none; border: 0.5px solid var(--border2); border-radius: 8px; font-size: 12px; font-family: var(--mono); color: var(--text2); cursor: pointer; margin-left: auto; transition: background .15s; }
-  .btn-reset-env:hover { background: var(--surface2); }
-  .badge { display: inline-block; font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 500; margin-left: 5px; }
+  .btn-link { background: none; border: none; font-size: 12px; color: var(--text3); cursor: pointer; text-decoration: underline; font-family: var(--font); padding: 0; font-weight: 600; }
+  .btn-link:hover { color: var(--text2); }
+  .btn-outline { padding: 7px 11px; background: none; border: 1px solid var(--border2); border-radius: 9px; font-size: 13px; font-family: var(--font); font-weight: 600; color: var(--text2); cursor: pointer; transition: background .15s; white-space: nowrap; }
+  .btn-outline:hover { background: var(--surface2); }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px; font-weight: 700; margin-left: 6px; vertical-align: middle; }
   .badge-over { background: var(--danger-light); color: var(--danger); }
   .badge-warn { background: var(--warn-light); color: var(--warn); }
-  .badge-ok  { background: var(--accent-light); color: var(--accent); }
-  .hist-list { margin-top: 8px; border-top: 0.5px solid var(--border); padding-top: 8px; }
-  .hist-item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text2); padding: 4px 0; border-bottom: 0.5px solid var(--border); }
+  .hist-list { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+  .hist-item { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text2); padding: 5px 0; border-bottom: 1px solid var(--border); }
   .hist-item:last-child { border-bottom: none; }
-  .hist-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 12px; padding: 0 2px; font-family: var(--mono); }
+  .hist-del { background: none; border: none; cursor: pointer; color: var(--text3); font-size: 14px; padding: 0 3px; font-family: var(--font); }
   .hist-del:hover { color: var(--danger); }
+
+  /* Custom / other */
+  .add-form { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+  .add-form input { font-family: var(--font); font-size: 14px; padding: 7px 10px; border: 1px solid var(--border2); border-radius: 9px; background: var(--bg); color: var(--text); transition: border-color .15s; }
+  .add-form input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.1); }
+  .inp-name { flex: 2; min-width: 130px; }
+  .inp-budget { flex: 1; min-width: 110px; }
+  .btn-blue { padding: 7px 14px; background: var(--accent); color: #fff; border: none; border-radius: 9px; font-size: 14px; font-family: var(--font); font-weight: 700; cursor: pointer; white-space: nowrap; transition: opacity .15s; }
+  .btn-blue:hover { opacity: 0.88; }
+  .btn-del-env { padding: 3px 9px; background: none; border: 1px solid var(--border2); border-radius: 7px; font-size: 12px; color: var(--danger); cursor: pointer; font-family: var(--font); font-weight: 700; margin-left: 6px; vertical-align: middle; }
+  .btn-del-env:hover { background: var(--danger-light); }
+  .empty-note { font-size: 13px; color: var(--text3); text-align: center; padding: 16px 0; font-weight: 500; }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- Header -->
   <div class="app-header">
     <div class="app-title">Chi tiêu tháng</div>
     <div class="month-nav">
@@ -133,293 +132,256 @@
     </div>
   </div>
 
-  <!-- Income -->
   <div class="sec-title">Thu nhập</div>
-  <div class="income-section" id="incomeSection"></div>
+  <div class="card" id="incomeSection"></div>
 
-  <!-- Overview -->
   <div class="overview" id="overview"></div>
+  <div class="card" id="ratioSection" style="margin-bottom:22px;"></div>
 
-  <!-- Spending ratio -->
-  <div class="ratio-section" id="ratioSection"></div>
-
-  <!-- Envelopes -->
   <div class="sec-title">Ngân sách từng khoản</div>
   <div id="envelopes"></div>
 
+  <div class="sec-title" style="margin-top:10px;">Chi phí khác</div>
+  <div class="card" style="margin-bottom:12px;">
+    <div style="font-size:13px;color:var(--text2);margin-bottom:12px;font-weight:600;">Thêm khoản chi phí tùy chỉnh</div>
+    <div class="add-form">
+      <input class="inp-name" type="text" id="newName" placeholder="Tên khoản (VD: Cà phê, Gym...)" />
+      <input class="inp-budget" type="number" id="newBudget" placeholder="Ngân sách (đ)" step="50000" min="0" />
+      <button class="btn-blue" onclick="addCustomEnv()">+ Thêm khoản</button>
+    </div>
+    <div style="font-size:12px;color:var(--text3);margin-top:8px;font-weight:500;">Để trống ngân sách nếu muốn theo dõi linh hoạt (không giới hạn)</div>
+  </div>
+  <div id="customEnvelopes"></div>
+
 </div>
-
 <script>
-const ENVELOPES = [
-  { id:'nha',    name:'Tiền nhà',        budget:2500000, color:'#3266ad' },
-  { id:'an',     name:'Tiền ăn',         budget:3000000, color:'#1a6b4a' },
-  { id:'xang',   name:'Tiền xăng',       budget:300000,  color:'#e67e22' },
-  { id:'dt',     name:'Điện thoại',      budget:200000,  color:'#8e44ad' },
-  { id:'thuoc',  name:'Thuốc chữa bệnh', budget:0,       color:'#2980b9', flex:true },
-  { id:'thuocla',name:'Thuốc lá',        budget:500000,  color:'#7f8c8d' },
-  { id:'quanao', name:'Quần áo',         budget:500000,  color:'#d4537e' },
+const FIXED = [
+  { id:'nha',    name:'Tiền nhà',        budget:2500000, color:'#2563eb' },
+  { id:'an',     name:'Tiền ăn',         budget:3000000, color:'#16a34a' },
+  { id:'xang',   name:'Tiền xăng',       budget:300000,  color:'#ea580c' },
+  { id:'dt',     name:'Điện thoại',      budget:200000,  color:'#7c3aed' },
+  { id:'thuoc',  name:'Thuốc chữa bệnh', budget:0,       color:'#0891b2', flex:true },
+  { id:'thuocla',name:'Thuốc lá',        budget:500000,  color:'#64748b' },
+  { id:'quanao', name:'Quần áo',         budget:500000,  color:'#db2777' },
 ];
-
+const COLORS = ['#0d9488','#9333ea','#b45309','#0369a1','#15803d','#be123c','#6d28d9','#c2410c','#0e7490','#a16207'];
 const MONTHS = ['Tháng 1','Tháng 2','Tháng 3','Tháng 4','Tháng 5','Tháng 6','Tháng 7','Tháng 8','Tháng 9','Tháng 10','Tháng 11','Tháng 12'];
-let now = new Date();
-let cy = now.getFullYear(), cm = now.getMonth();
 
-function mk(type, ...args) { return [type, ...args].join('__'); }
-function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
-function load(k, def) { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch(e){ return def; } }
+let now = new Date(), cy = now.getFullYear(), cm = now.getMonth();
 
-function mkey(suffix) { return mk('fin', cy, cm, suffix); }
-function getSalary()  { return load(mkey('salary'), 0); }
-function setSalary(v) { store(mkey('salary'), v); }
-function getGrabList(){ return load(mkey('grab'), []); }
-function setGrabList(a){ store(mkey('grab'), a); }
-function getTxList(id) { return load(mkey('tx_'+id), []); }
-function setTxList(id,a){ store(mkey('tx_'+id), a); }
+function st(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
+function ld(k,d){ try{let v=localStorage.getItem(k);return v!==null?JSON.parse(v):d;}catch(e){return d;} }
+function mk(s){ return ['fin',cy,cm,s].join('_'); }
 
-function grabTotal() { return getGrabList().reduce((s,g)=>s+g.amount,0); }
-function totalIncome() { return getSalary() + grabTotal(); }
-function envSpent(id)  { return getTxList(id).reduce((s,t)=>s+t.amount,0); }
-function totalSpent()  { return ENVELOPES.reduce((s,e)=>s+envSpent(e.id),0); }
+const getSalary   = ()=> ld(mk('salary'),0);
+const setSalary   = v => st(mk('salary'),v);
+const getGrabs    = ()=> ld(mk('grab'),[]);
+const setGrabs    = a => st(mk('grab'),a);
+const getTx       = id=> ld(mk('tx_'+id),[]);
+const setTx       = (id,a)=> st(mk('tx_'+id),a);
+const getCustoms  = ()=> ld('custom_envs',[]);
+const setCustoms  = a => st('custom_envs',a);
 
-function fmt(n) { return new Intl.NumberFormat('vi-VN').format(Math.round(Math.abs(n)))+'đ'; }
-function fmtPct(n) { return n.toFixed(1)+'%'; }
+const grabTotal   = ()=> getGrabs().reduce((s,g)=>s+g.amount,0);
+const totalInc    = ()=> getSalary()+grabTotal();
+const envSpent    = id=> getTx(id).reduce((s,t)=>s+t.amount,0);
+const allEnvs     = ()=> [...FIXED,...getCustoms()];
+const totalSpent  = ()=> allEnvs().reduce((s,e)=>s+envSpent(e.id),0);
 
-function render() {
+const fmt  = n => new Intl.NumberFormat('vi-VN').format(Math.round(Math.abs(n)))+'đ';
+const fPct = n => n.toFixed(1)+'%';
+
+function render(){
   document.getElementById('mlabel').textContent = MONTHS[cm]+' '+cy;
-  renderIncome();
-  renderOverview();
-  renderRatio();
-  renderEnvelopes();
+  renderIncome(); renderOverview(); renderRatio();
+  renderEnvelopes(); renderCustom();
 }
 
-function renderIncome() {
-  let salary = getSalary();
-  let grabList = getGrabList();
-  let gTotal = grabTotal();
-  let inc = totalIncome();
-  let grabOpen = load('grabOpen', false);
-
-  let grabRows = grabList.map((g,i) => {
-    let d = new Date(g.date);
+/* INCOME */
+function renderIncome(){
+  let sal=getSalary(), grabs=getGrabs(), gT=grabTotal(), open=ld('grabOpen',false);
+  let rows = grabs.map((g,i)=>{
+    let d=new Date(g.date);
     return `<div class="grab-item">
       <span>${d.getDate()}/${d.getMonth()+1} — ${g.note||'Grab'}</span>
       <span style="display:flex;align-items:center;gap:6px;">
-        <span style="color:var(--grab);font-weight:500;">+${fmt(g.amount)}</span>
-        <button class="grab-del" onclick="delGrab(${i})" title="Xóa">&#10005;</button>
+        <span style="color:var(--grab);font-weight:700;">+${fmt(g.amount)}</span>
+        <button class="grab-del" onclick="delGrab(${i})">&#10005;</button>
       </span>
-    </div>`; }).join('');
+    </div>`;
+  }).join('');
 
   document.getElementById('incomeSection').innerHTML = `
-    <div class="sec-title" style="margin-bottom:10px;">Thu nhập tháng</div>
-
+    <div class="sec-title" style="margin:0 0 12px;">Thu nhập tháng</div>
     <div class="income-row">
       <span class="income-dot" style="background:var(--salary);"></span>
       <span class="income-label">Lương cứng</span>
-      <input type="number" id="salaryInp" value="${salary||''}" placeholder="VD: 8000000" step="100000"
-        onchange="setSalaryVal(this.value)" />
-      <span class="income-val" style="color:var(--salary);">+${fmt(salary)}</span>
+      <input type="number" value="${sal||''}" placeholder="VD: 8000000" step="100000"
+        onchange="setSalary(parseFloat(this.value)||0);renderOverview();renderRatio();renderEnvelopes();renderCustom();" />
+      <span class="income-val" style="color:var(--salary);">+${fmt(sal)}</span>
     </div>
-
-    <hr class="income-divider" />
-
-    <div class="income-row" style="flex-wrap:wrap;gap:8px;">
+    <hr class="divider"/>
+    <div class="income-row">
       <span class="income-dot" style="background:var(--grab);"></span>
-      <span class="income-label">Grab hôm nay</span>
-      <input type="number" id="grabInp" placeholder="Nhập tiền Grab..." step="10000" style="flex:1;min-width:100px;" />
-      <input type="text" id="grabNote" placeholder="Ghi chú (tuỳ chọn)" style="flex:1;min-width:80px;" />
-      <button class="btn-add-grab" onclick="addGrab()">+ Thêm Grab</button>
+      <span class="income-label">Thu Grab</span>
+      <input type="number" id="grabInp" placeholder="Tiền hôm nay..." step="10000" />
+      <input type="text" id="grabNote" placeholder="Ghi chú..." style="max-width:120px;" />
+      <button class="btn-green" onclick="addGrab()">+ Thêm</button>
     </div>
-
-    <div class="income-row" style="justify-content:space-between;margin-top:4px;">
-      <span class="income-val" style="font-size:12px;color:var(--grab);">Tổng Grab: +${fmt(gTotal)}</span>
-      ${grabList.length ? `<button class="btn-hist" onclick="toggleGrabHist()" style="font-size:11px;">
-        ${grabOpen?'Ẩn':'Xem'} lịch sử (${grabList.length} lần)
-      </button>` : ''}
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;flex-wrap:wrap;gap:6px;">
+      <span style="font-size:14px;font-weight:700;color:var(--grab);">Tổng Grab tháng: +${fmt(gT)}</span>
+      ${grabs.length?`<button class="btn-link" onclick="toggleGrabHist()">${open?'Ẩn lịch sử':'Xem lịch sử ('+grabs.length+' lần)'}</button>`:''}
     </div>
-
-    ${grabOpen && grabList.length ? `<div class="grab-list">${grabRows}</div>` : ''}
-
-    <hr class="income-divider" />
-
+    ${open&&grabs.length?`<div class="grab-list">${rows}</div>`:''}
+    <hr class="divider"/>
     <div class="income-total-row">
       <span class="income-total-label">Tổng thu nhập tháng</span>
-      <span class="income-total-val">+${fmt(inc)}</span>
+      <span class="income-total-val">+${fmt(totalInc())}</span>
     </div>
   `;
 }
-
-function setSalaryVal(v) {
-  setSalary(parseFloat(v)||0);
-  renderOverview(); renderRatio(); renderEnvelopes();
-}
-
-function addGrab() {
-  let v = parseFloat(document.getElementById('grabInp').value);
-  let note = document.getElementById('grabNote').value.trim();
-  if (!v || v <= 0) { document.getElementById('grabInp').focus(); return; }
-  let list = getGrabList();
-  list.push({ amount: v, note: note||'Grab', date: new Date().toISOString() });
-  setGrabList(list);
-  document.getElementById('grabInp').value = '';
-  document.getElementById('grabNote').value = '';
+function addGrab(){
+  let v=parseFloat(document.getElementById('grabInp').value);
+  let note=document.getElementById('grabNote').value.trim();
+  if(!v||v<=0){document.getElementById('grabInp').focus();return;}
+  let list=getGrabs(); list.push({amount:v,note:note||'Grab',date:new Date().toISOString()});
+  setGrabs(list);
+  document.getElementById('grabInp').value='';
+  document.getElementById('grabNote').value='';
   render();
 }
+function delGrab(i){let l=getGrabs();l.splice(i,1);setGrabs(l);render();}
+function toggleGrabHist(){st('grabOpen',!ld('grabOpen',false));renderIncome();}
 
-function delGrab(i) {
-  let list = getGrabList(); list.splice(i,1); setGrabList(list); render();
-}
-
-function toggleGrabHist() {
-  store('grabOpen', !load('grabOpen',false)); renderIncome();
-}
-
-function renderOverview() {
-  let inc = totalIncome();
-  let spent = totalSpent();
-  let remain = inc - spent;
-  let savedBudget = ENVELOPES.reduce((s,e)=>s+e.budget,0);
-
-  document.getElementById('overview').innerHTML = `
-    <div class="ov-card">
-      <div class="ov-label">Thu nhập</div>
-      <div class="ov-val green">${fmt(inc)}</div>
-      <div class="ov-sub">tháng này</div>
-    </div>
-    <div class="ov-card">
-      <div class="ov-label">Đã chi</div>
-      <div class="ov-val red">${fmt(spent)}</div>
-      <div class="ov-sub">/ ${fmt(savedBudget)} kế hoạch</div>
-    </div>
-    <div class="ov-card">
-      <div class="ov-label">Còn lại</div>
-      <div class="ov-val ${remain<0?'red':remain<inc*0.1?'warn':'green'}">${remain<0?'-':''}${fmt(remain)}</div>
-      <div class="ov-sub">sau chi tiêu</div>
-    </div>
+/* OVERVIEW */
+function renderOverview(){
+  let inc=totalInc(),spent=totalSpent(),remain=inc-spent;
+  let plan=allEnvs().reduce((s,e)=>s+e.budget,0);
+  document.getElementById('overview').innerHTML=`
+    <div class="ov-card"><div class="ov-label">Thu nhập</div><div class="ov-val green">${fmt(inc)}</div><div class="ov-sub">tháng này</div></div>
+    <div class="ov-card"><div class="ov-label">Đã chi</div><div class="ov-val red">${fmt(spent)}</div><div class="ov-sub">/ ${fmt(plan)} kế hoạch</div></div>
+    <div class="ov-card"><div class="ov-label">Còn lại</div><div class="ov-val ${remain<0?'red':remain<inc*0.1?'warn':'green'}">${remain<0?'-':''}${fmt(remain)}</div><div class="ov-sub">sau chi tiêu</div></div>
   `;
 }
 
-function renderRatio() {
-  let inc = totalIncome();
-  let spent = totalSpent();
-  let pct = inc > 0 ? (spent/inc*100) : 0;
-  let barColor = pct > 90 ? 'var(--danger)' : pct > 70 ? 'var(--warn)' : 'var(--accent)';
-  let note = inc === 0 ? 'Nhập thu nhập để xem tỉ lệ chi tiêu' :
-    pct > 90 ? 'Cảnh báo: Chi tiêu gần chạm mức thu nhập!' :
-    pct > 70 ? 'Chi tiêu đang ở mức cao, cần kiểm soát thêm.' :
-    pct > 50 ? 'Chi tiêu ở mức trung bình.' :
-    'Kiểm soát chi tiêu tốt!';
-
-  document.getElementById('ratioSection').innerHTML = `
+/* RATIO */
+function renderRatio(){
+  let inc=totalInc(),spent=totalSpent();
+  let pct=inc>0?(spent/inc*100):0;
+  let color=pct>90?'var(--danger)':pct>70?'var(--warn)':'#16a34a';
+  let note=inc===0?'Nhập thu nhập để xem tỉ lệ chi tiêu.':
+    pct>90?'⚠️ Cảnh báo: Chi tiêu gần chạm mức thu nhập!':
+    pct>70?'Chi tiêu đang ở mức cao, cần kiểm soát thêm.':
+    pct>50?'Chi tiêu ở mức trung bình, ổn định.':
+    '✓ Kiểm soát chi tiêu tốt!';
+  document.getElementById('ratioSection').innerHTML=`
     <div class="ratio-top">
       <span class="ratio-label">Tỉ lệ chi / thu nhập</span>
-      <span class="ratio-pct" style="color:${barColor};">${fmtPct(pct)}</span>
+      <span class="ratio-pct" style="color:${color};">${fPct(pct)}</span>
     </div>
-    <div class="ratio-bar-bg">
-      <div class="ratio-bar-fill" style="width:${Math.min(100,pct)}%;background:${barColor};"></div>
-    </div>
+    <div class="ratio-bar-bg"><div class="ratio-bar-fill" style="width:${Math.min(100,pct)}%;background:${color};"></div></div>
     <div class="ratio-note">${note}</div>
   `;
 }
 
-function renderEnvelopes() {
-  let inc = totalIncome();
-  let html = '';
-  ENVELOPES.forEach(env => {
-    let spent = envSpent(env.id);
-    let budget = env.budget;
-    let remain = budget > 0 ? budget - spent : -spent;
-    let pct = budget > 0 ? Math.min(100, spent/budget*100) : 0;
-    let pctOfInc = inc > 0 ? (spent/inc*100) : 0;
-    let barColor = pct >= 100 ? 'var(--danger)' : pct >= 80 ? 'var(--warn)' : env.color;
-    let remainColor = budget===0 ? '#2980b9' : remain < 0 ? 'var(--danger)' : remain === 0 ? 'var(--accent)' : remain < budget*0.2 ? 'var(--warn)' : 'var(--accent)';
-    let badge = '';
-    if (budget > 0) {
-      if (spent >= budget) badge = '<span class="badge badge-over">Hết ngân sách</span>';
-      else if (pct >= 80) badge = '<span class="badge badge-warn">Sắp hết</span>';
-    }
-
-    let txList = getTxList(env.id);
-    let histOpen = load('histOpen_'+env.id, false);
-    let histRows = txList.map((t,i) => {
-      let d = new Date(t.date);
-      return `<div class="hist-item">
-        <span>${d.getDate()}/${d.getMonth()+1} — ${t.note||env.name}</span>
-        <span style="display:flex;align-items:center;gap:6px;">
-          <span style="color:var(--danger);font-weight:500;">-${fmt(t.amount)}</span>
-          <button class="hist-del" onclick="delTx('${env.id}',${i})">&#10005;</button>
-        </span>
-      </div>`;
-    }).join('');
-
-    html += `<div class="envelope">
-      <div class="env-head">
-        <div class="env-name-wrap">
-          <div class="env-stripe" style="background:${env.color};"></div>
-          <div>
-            <div class="env-name">${env.name}${badge}</div>
-            <div class="env-pct-income">${inc>0 ? fmtPct(pctOfInc)+' thu nhập' : '—'} &nbsp;|&nbsp; đã dùng: ${fmt(spent)}</div>
-          </div>
-        </div>
-        <div class="env-right">
-          <div class="env-remain" style="color:${remainColor};">${remain<=0&&budget>0?'0đ':remain<0?'-'+fmt(-remain):fmt(remain)}</div>
-          <div class="env-budget-text">${env.flex?'Linh hoạt':'Ngân sách: '+fmt(budget)}</div>
-        </div>
-      </div>
-      ${budget>0?`<div class="env-bar-bg"><div class="env-bar-fill" style="width:${pct}%;background:${barColor};"></div></div>`:''}
-      <div class="env-actions">
-        <input type="number" id="inp_${env.id}" placeholder="Số tiền..." step="1000" min="1" />
-        <input type="text" id="note_${env.id}" placeholder="Ghi chú..." style="max-width:130px;" />
-        <button class="btn-chi" onclick="spend('${env.id}')">Chi tiêu</button>
-        ${txList.length?`<button class="btn-hist" onclick="toggleHist('${env.id}')">
-          ${histOpen?'Ẩn':'Lịch sử'} (${txList.length})
-        </button>`:''}
-        ${spent>0?`<button class="btn-reset-env" onclick="resetEnv('${env.id}')">Đặt lại</button>`:''}
-      </div>
-      ${histOpen && txList.length ? `<div class="hist-list">${histRows}</div>` : ''}
+/* ENV BUILDER */
+function buildEnv(env, canDel){
+  let inc=totalInc(), spent=envSpent(env.id), b=env.budget;
+  let remain=b>0?b-spent:-spent;
+  let pct=b>0?Math.min(100,spent/b*100):0;
+  let pctInc=inc>0?(spent/inc*100):0;
+  let barC=pct>=100?'var(--danger)':pct>=80?'var(--warn)':env.color;
+  let remC=b===0?env.color:remain<0?'var(--danger)':remain===0?'#16a34a':remain<b*0.2?'var(--warn)':'#16a34a';
+  let badge=b>0?(spent>=b?'<span class="badge badge-over">Hết ngân sách</span>':pct>=80?'<span class="badge badge-warn">Sắp hết</span>':''):'';
+  let delBtn=canDel?`<button class="btn-del-env" onclick="deleteCustom('${env.id}')">Xóa</button>`:'';
+  let txs=getTx(env.id), hOpen=ld('h_'+env.id,false);
+  let hRows=txs.map((t,i)=>{
+    let d=new Date(t.date);
+    return `<div class="hist-item">
+      <span>${d.getDate()}/${d.getMonth()+1} — ${t.note||env.name}</span>
+      <span style="display:flex;align-items:center;gap:6px;">
+        <span style="color:var(--danger);font-weight:700;">-${fmt(t.amount)}</span>
+        <button class="hist-del" onclick="delTx('${env.id}',${i})">&#10005;</button>
+      </span>
     </div>`;
-  });
-  document.getElementById('envelopes').innerHTML = html;
+  }).join('');
+
+  return `<div class="envelope">
+    <div class="env-head">
+      <div class="env-name-wrap">
+        <div class="env-stripe" style="background:${env.color};"></div>
+        <div>
+          <div class="env-name">${env.name}${badge}${delBtn}</div>
+          <div class="env-meta">${inc>0?fPct(pctInc)+' thu nhập &nbsp;·&nbsp;':''} đã chi: ${fmt(spent)}</div>
+        </div>
+      </div>
+      <div class="env-right">
+        <div class="env-remain" style="color:${remC};">${b>0&&remain<=0?'0đ':remain<0?'-'+fmt(-remain):fmt(remain)}</div>
+        <div class="env-budget-text">${env.flex?'Linh hoạt':'Ngân sách: '+fmt(b)}</div>
+      </div>
+    </div>
+    ${b>0?`<div class="env-bar-bg"><div class="env-bar-fill" style="width:${pct}%;background:${barC};"></div></div>`:''}
+    <div class="env-actions">
+      <input type="number" id="inp_${env.id}" placeholder="Số tiền..." step="1000" min="1" />
+      <input type="text" id="nt_${env.id}" placeholder="Ghi chú..." style="max-width:130px;" />
+      <button class="btn-chi" onclick="spend('${env.id}')">Chi tiêu</button>
+      ${txs.length?`<button class="btn-link" onclick="togH('${env.id}')">${hOpen?'Ẩn':'Lịch sử'} (${txs.length})</button>`:''}
+      ${spent>0?`<button class="btn-outline" onclick="resetEnv('${env.id}')">Đặt lại</button>`:''}
+    </div>
+    ${hOpen&&txs.length?`<div class="hist-list">${hRows}</div>`:''}
+  </div>`;
 }
 
-function spend(id) {
-  let v = parseFloat(document.getElementById('inp_'+id).value);
-  let note = document.getElementById('note_'+id).value.trim();
-  if (!v || v<=0) { document.getElementById('inp_'+id).focus(); return; }
-  let arr = getTxList(id);
-  arr.push({ amount: v, note, date: new Date().toISOString() });
-  setTxList(id, arr);
-  document.getElementById('inp_'+id).value = '';
-  document.getElementById('note_'+id).value = '';
-  renderOverview(); renderRatio(); renderEnvelopes();
+function renderEnvelopes(){ document.getElementById('envelopes').innerHTML=FIXED.map(e=>buildEnv(e,false)).join(''); }
+
+function renderCustom(){
+  let list=getCustoms();
+  document.getElementById('customEnvelopes').innerHTML = list.length
+    ? list.map(e=>buildEnv(e,true)).join('')
+    : '<div class="empty-note">Chưa có khoản nào. Thêm bên trên!</div>';
 }
 
-function delTx(id, i) {
-  let arr = getTxList(id); arr.splice(i,1); setTxList(id,arr);
-  renderOverview(); renderRatio(); renderEnvelopes();
+function addCustomEnv(){
+  let name=document.getElementById('newName').value.trim();
+  let budget=parseFloat(document.getElementById('newBudget').value)||0;
+  if(!name){document.getElementById('newName').focus();return;}
+  let list=getCustoms();
+  list.push({id:'c_'+Date.now(), name, budget, color:COLORS[list.length%COLORS.length]});
+  setCustoms(list);
+  document.getElementById('newName').value='';
+  document.getElementById('newBudget').value='';
+  renderCustom(); renderOverview(); renderRatio();
 }
 
-function resetEnv(id) {
-  if(confirm('Xóa toàn bộ chi tiêu của mục này?')) { setTxList(id,[]); renderOverview(); renderRatio(); renderEnvelopes(); }
+function deleteCustom(id){
+  if(!confirm('Xóa khoản này và toàn bộ chi tiêu?')) return;
+  setCustoms(getCustoms().filter(e=>e.id!==id));
+  setTx(id,[]);
+  renderCustom(); renderOverview(); renderRatio();
 }
 
-function toggleHist(id) {
-  store('histOpen_'+id, !load('histOpen_'+id,false)); renderEnvelopes();
+function spend(id){
+  let v=parseFloat(document.getElementById('inp_'+id).value);
+  let note=document.getElementById('nt_'+id).value.trim();
+  if(!v||v<=0){document.getElementById('inp_'+id).focus();return;}
+  let arr=getTx(id); arr.push({amount:v,note,date:new Date().toISOString()});
+  setTx(id,arr);
+  document.getElementById('inp_'+id).value='';
+  document.getElementById('nt_'+id).value='';
+  renderOverview(); renderRatio(); renderEnvelopes(); renderCustom();
 }
+function delTx(id,i){let a=getTx(id);a.splice(i,1);setTx(id,a);renderOverview();renderRatio();renderEnvelopes();renderCustom();}
+function resetEnv(id){if(confirm('Xóa toàn bộ chi tiêu của mục này?')){setTx(id,[]);renderOverview();renderRatio();renderEnvelopes();renderCustom();}}
+function togH(id){st('h_'+id,!ld('h_'+id,false));renderEnvelopes();renderCustom();}
+function changeMonth(d){cm+=d;if(cm<0){cm=11;cy--;}if(cm>11){cm=0;cy++;}render();}
 
-function changeMonth(d) {
-  cm += d;
-  if(cm<0){cm=11;cy--;} if(cm>11){cm=0;cy++;}
-  render();
-}
-
-document.addEventListener('keydown', e => {
-  if(e.key !== 'Enter') return;
-  let a = document.activeElement;
-  if (!a || !a.id) return;
-  if(a.id === 'grabInp' || a.id === 'grabNote') { addGrab(); return; }
-  if(a.id.startsWith('inp_') || a.id.startsWith('note_')) {
-    spend(a.id.replace('inp_','').replace('note_',''));
-  }
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter') return;
+  let a=document.activeElement; if(!a||!a.id) return;
+  if(a.id==='grabInp'||a.id==='grabNote'){addGrab();return;}
+  if(a.id==='newName'||a.id==='newBudget'){addCustomEnv();return;}
+  if(a.id.startsWith('inp_')){spend(a.id.slice(4));return;}
+  if(a.id.startsWith('nt_')){spend(a.id.slice(3));}
 });
 
 render();
